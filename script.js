@@ -464,3 +464,21 @@ window.addEventListener(
         stopLocationTracking();
     }
 );
+// ==========================================
+// TEMPORARY QRINOVA DEMO MODE
+// ==========================================
+
+const demoArrivalBtn = document.getElementById("demoArrivalBtn");
+
+if (demoArrivalBtn) {
+
+    // Show demo button
+    demoArrivalBtn.style.display = "block";
+
+    // Simulate guest arrival
+    demoArrivalBtn.addEventListener("click", function() {
+
+        showThankYouSection();
+
+    });
+}
