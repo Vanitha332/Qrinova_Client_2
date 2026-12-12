@@ -1,6 +1,6 @@
 
 /* ==========================================
-   QRINNOVA - WEDDING EXPERIENCE
+   QRINNOVA - CLIENT 2 WEDDING EXPERIENCE
    ========================================== */
 
 * {
@@ -17,66 +17,70 @@ body {
     min-height: 100vh;
     width: 100%;
     overflow-x: hidden;
+
     font-family: Georgia, "Times New Roman", serif;
     color: #702c3d;
 
     background-image: url("home-bg.png");
     background-size: cover;
-    background-position: center center;
+    background-position: center top;
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-color: #fffaf5;
 }
 
-/* Main layout */
+/* ==========================================
+   MAIN CONTAINER
+   ========================================== */
+
 .container {
     position: relative;
     width: 100%;
     min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 20px;
     background: transparent;
 }
 
-/* Content sections */
+/* ==========================================
+   CONTENT SECTIONS
+   ========================================== */
+
 #welcomeSection,
 #thankYouSection {
+    position: relative;
+
     width: 100%;
+    min-height: 100vh;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     text-align: center;
     background: transparent;
+
     border: none;
     box-shadow: none;
     padding: 10px;
 }
 
 /* ==========================================
-   BOX 1 - QRINNOVA BRANDING
+   QRINNOVA LOGO
+   Logo is already printed on background
    ========================================== */
 
 .brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    margin-bottom: 22px;
-}
-
-.brand img {
-    display: block;
-    width: 190px;
-    max-width: 70%;
-    height: auto;
-    object-fit: contain;
+    display: none !important;
 }
 
 /* ==========================================
-   BOX 2 - WELCOME TEXT
+   WELCOME HEADING
    ========================================== */
 
 .welcome-text {
@@ -100,49 +104,56 @@ p {
     margin-bottom: 15px;
 }
 
-/* Thank You heading */
+/* ==========================================
+   THANK YOU HEADING
+   ========================================== */
+
 h2 {
     font-size: clamp(21px, 5vw, 30px);
     line-height: 1.4;
     color: #782f43;
     margin-bottom: 12px;
+    text-align: center;
 }
 
 /* ==========================================
-   BOX 3 - VIDEO
+   VIDEO DEFAULT DESIGN
    ========================================== */
 
 video {
     display: block;
     width: 100%;
     max-width: 640px;
+
     aspect-ratio: 2 / 1;
     height: auto;
+
     object-fit: cover;
 
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    border-radius: 22px;
+    border: 3px solid #d8ad68;
+    border-radius: 28px;
 
     box-shadow:
-        0 10px 30px rgba(90, 40, 50, 0.16),
-        0 3px 10px rgba(90, 40, 50, 0.10);
+        0 8px 22px rgba(90, 40, 50, 0.18),
+        0 0 0 3px rgba(255, 255, 255, 0.45);
 
     margin: 18px auto;
     overflow: hidden;
 }
 
 /* ==========================================
-   BOX 4 - NAVIGATION BUTTON
+   NAVIGATION BUTTON
    ========================================== */
 
 #mapBtn {
     display: block;
+
     width: 90%;
     min-width: 260px;
     max-width: 380px;
 
     padding: 16px 20px;
-    margin: 25px auto 12px;
+    margin: 25px auto 15px;
 
     background: #783548;
     color: #ffffff;
@@ -155,18 +166,12 @@ video {
     border-radius: 40px;
 
     cursor: pointer;
+
     box-shadow: 0 5px 15px rgba(100, 40, 55, 0.18);
-
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-#mapBtn:hover {
-    background: #63293b;
-    transform: translateY(-2px);
 }
 
 /* ==========================================
-   BOX 5 - PRIVATE DEMO BUTTON
+   DEMO BUTTON
    ========================================== */
 
 #demoArrivalBtn {
@@ -174,13 +179,12 @@ video {
 
     width: auto;
     min-width: 0;
-    max-width: none;
 
     padding: 7px 19px;
     margin: 8px auto 0;
 
-    background: rgba(120, 53, 72, 0.65);
-    color: #ffffff;
+    background: rgba(120, 53, 72, 0.75);
+    color: white;
 
     font-family: Georgia, "Times New Roman", serif;
     font-size: 13px;
@@ -191,15 +195,10 @@ video {
 
     box-shadow: none;
     cursor: pointer;
-    opacity: 0.8;
-}
-
-#demoArrivalBtn:hover {
-    background: #63293b;
-    transform: none;
 }
 
 /* Remove old decorations */
+
 body::before,
 .container::before,
 #welcomeSection::before {
@@ -219,140 +218,212 @@ body::before,
     }
 
     .container {
-        min-height: 100svh;
-        padding: 10px;
-        align-items: flex-start;
+        position: relative;
+
+        display: block;
+
+        width: 100%;
+        min-height: 190vw;
+
+        padding: 0;
+        overflow: hidden;
     }
 
+    /* Sections */
     #welcomeSection,
     #thankYouSection {
+        position: static;
+
+        display: block;
+
         width: 100%;
-        padding: 5px;
-        margin-top: 170px;
+        min-height: 190vw;
+
+        margin: 0;
+        padding: 0;
+
         transform: none;
     }
 
+    /* Hide extra logo */
     .brand {
-        gap: 8px;
-        margin-bottom: 20px;
+        display: none !important;
     }
 
-    .brand img {
-        width: 175px;
-        max-width: 65%;
-    }
+    /* ======================================
+       WELCOME HEADING
+       ====================================== */
 
-    h1 {
-        font-size: 19px;
+    #welcomeSection h1 {
+        position: absolute;
+
+        top: 16%;
+        left: 5%;
+
+        width: 90%;
+
+        margin: 0;
+
+        font-size: 20px;
         line-height: 1.4;
-        margin-bottom: 8px;
+
+        color: #782f43;
+        text-align: center;
+
+        z-index: 6;
     }
 
-    p {
+    /* Welcome description */
+
+    #welcomeSection p {
+        position: absolute;
+
+        top: 20%;
+        left: 5%;
+
+        width: 90%;
+
+        margin: 0;
+
         font-size: 13px;
         line-height: 1.5;
-        margin-bottom: 10px;
+
+        color: #75424b;
+        text-align: center;
+
+        z-index: 6;
     }
 
-    h2 {
-        font-size: 19px;
+    /* ======================================
+       THANK YOU HEADING
+       ====================================== */
+
+    #thankYouSection h1,
+    #thankYouSection h2 {
+        position: absolute;
+
+        top: 17%;
+        left: 5%;
+
+        width: 90%;
+
+        margin: 0;
+
+        font-size: 20px;
+        line-height: 1.4;
+
+        color: #782f43;
+        text-align: center;
+
+        z-index: 6;
     }
 
-    video {
-        width: 100%;
-        max-width: 100%;
-        aspect-ratio: 2 / 1;
-        height: auto;
+    /* ======================================
+       BOTH VIDEOS
+       SAME POSITION
+       ====================================== */
+
+    #welcomeVideo,
+    #thankYouVideo {
+        position: absolute;
+
+        top: 27.8%;
+        left: 16.5%;
+
+        width: 65.7%;
+        height: 25.9%;
+
+        max-width: none;
+
+        aspect-ratio: auto;
         object-fit: cover;
-        border-radius: 20px;
+
+        margin: 0;
+        padding: 0;
+
+        /* Premium curved video frame */
+        border: 3px solid #d8ad68;
+        border-radius: 28px;
 
         box-shadow:
-            0 8px 22px rgba(90, 40, 50, 0.16),
-            0 2px 8px rgba(90, 40, 50, 0.10);
+            0 8px 22px rgba(90, 40, 50, 0.20),
+            0 0 0 3px rgba(255, 255, 255, 0.45);
 
-        margin: 15px auto;
+        z-index: 5;
     }
+
+    /* ======================================
+       NAVIGATION BUTTON
+       ====================================== */
 
     #mapBtn {
-        width: 90%;
-        max-width: 380px;
+        position: absolute;
+
+        top: 56%;
+        left: 7%;
+
+        width: 86%;
+        max-width: none;
         min-width: 0;
+
+        margin: 0;
+        padding: 14px 12px;
+
         font-size: 15px;
-        padding: 15px 20px;
-        margin: 24px auto 12px;
-        border-radius: 40px;
+
+        border-radius: 35px;
+
+        z-index: 7;
     }
+
+    /* ======================================
+       DEMO BUTTON
+       ====================================== */
 
     #demoArrivalBtn {
+        position: absolute;
+
+        top: 64%;
+        left: 50%;
+
         width: auto;
         min-width: 0;
+
+        margin: 0;
+        padding: 7px 18px;
+
         font-size: 12px;
-        padding: 7px 17px;
-        margin: 8px auto 0;
-    }
-}
 
-/* Extra-small phones */
-@media screen and (max-width: 360px) {
+        transform: translateX(-50%);
 
-    #welcomeSection,
-    #thankYouSection {
-        margin-top: 145px;
-    }
-
-    h1 {
-        font-size: 17px;
-    }
-
-    p {
-        font-size: 12px;
-    }
-
-    video {
-        width: 100%;
-        max-width: 100%;
-        aspect-ratio: 2 / 1;
-        height: auto;
-        object-fit: cover;
-        border-radius: 17px;
-    }
-
-    #mapBtn {
-        width: 92%;
-        font-size: 14px;
-        padding: 14px 16px;
+        z-index: 8;
     }
 }
 
 /* ==========================================
-   VIDEO PLACEMENT IN BACKGROUND RECTANGLE
+   EXTRA SMALL PHONES
    ========================================== */
 
-#welcomeSection,
-#thankYouSection {
-    position: static;
-}
+@media screen and (max-width: 360px) {
 
-#welcomeVideo,
-#thankYouVideo {
-    position: absolute;
+    #welcomeSection h1,
+    #thankYouSection h1,
+    #thankYouSection h2 {
+        font-size: 17px;
+    }
 
-    top: 27.8%;
-    left: 16.5%;
+    #welcomeSection p {
+        font-size: 12px;
+    }
 
-    width: 65.7%;
-    height: 25.9%;
+    #welcomeVideo,
+    #thankYouVideo {
+        border-radius: 23px;
+        border-width: 3px;
+    }
 
-    max-width: none;
-    aspect-ratio: auto;
-    object-fit: cover;
-
-    margin: 0;
-    padding: 0;
-
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-
-    z-index: 5;
+    #mapBtn {
+        font-size: 14px;
+        padding: 14px 16px;
+    }
 }
