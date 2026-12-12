@@ -4,52 +4,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Wedding QR Experience</title>
-
-    <link rel="stylesheet" href="style.css?v=4">
+    <title>QRInnova - Wedding Experience</title>
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
-
     <div class="container">
 
         <!-- Welcome section -->
         <div id="welcomeSection">
 
-            <h1>Welcome to Our Special Day!</h1>
+            <!-- Box 1: QRInnova branding -->
+            <div class="brand">
+                <span class="brand-mark">QR</span>
+                <span class="brand-name">QRInnova</span>
+            </div>
 
-            <p>We are delighted to have you celebrate with us.</p>
+            <!-- Box 2: Welcome text -->
+            <div class="welcome-text">
+                <h1>Welcome to Our Special Day!</h1>
+                <p>We are delighted to have you celebrate with us.</p>
+            </div>
 
-            <video id="welcomeVideo" autoplay playsinline controls width="100%">
+            <!-- Box 3: Welcome video -->
+            <video id="welcomeVideo" autoplay playsinline controls>
                 <source src="welcome_video.mp4" type="video/mp4">
                 Your browser does not support this video.
             </video>
 
+            <!-- Box 4: Navigation button -->
             <button id="mapBtn">
                 Navigate to Wedding Venue 📍
             </button>
-            <button id="demoArrivalBtn" style="
-    display: none;
-    margin: 15px auto;
-    padding: 12px 22px;
-    background: #222;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-">
-    Simulate Arrival – View Thank You Video
-</button>
+
+            <!-- Box 5: Private demo button -->
+            <button id="demoArrivalBtn" type="button">
+                Demo
+            </button>
 
         </div>
 
-        <!-- Thank-you section (hidden initially) -->
+        <!-- Thank You section -->
         <div id="thankYouSection" style="display: none;">
 
             <h2>Thank You for Celebrating With Us! ❤️</h2>
 
-            <video id="thankYouVideo" controls width="100%" playsinline>
+            <video id="thankYouVideo" controls playsinline>
                 <source src="thankyou_video.mp4" type="video/mp4">
                 Your browser does not support this video.
             </video>
@@ -58,7 +58,6 @@
 
     </div>
 
-    <script src="script.js?v=5"></script>
-
+    <script src="script.js?v=6"></script>
 </body>
 </html>
