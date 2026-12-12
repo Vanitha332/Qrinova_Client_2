@@ -1,6 +1,6 @@
 
 /* ==========================================
-   QRINOVA - WEDDING EXPERIENCE
+   QRINNOVA - WEDDING EXPERIENCE
    ========================================== */
 
 * {
@@ -37,9 +37,6 @@ body {
     align-items: center;
     padding: 20px;
     background: transparent;
-    border: none;
-    outline: none;
-    box-shadow: none;
 }
 
 /* Content sections */
@@ -57,7 +54,50 @@ body {
     padding: 10px;
 }
 
-/* Welcome heading */
+/* ==========================================
+   BOX 1 - QRINNOVA BRANDING
+   ========================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #782f43;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: #782f43;
+    letter-spacing: -2px;
+}
+
+.brand-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: bold;
+    color: #782f43;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   BOX 2 - WELCOME TEXT
+   ========================================== */
+
+.welcome-text {
+    width: 100%;
+    text-align: center;
+}
+
 h1 {
     font-size: clamp(23px, 5vw, 34px);
     line-height: 1.3;
@@ -66,7 +106,6 @@ h1 {
     text-align: center;
 }
 
-/* Welcome text */
 p {
     font-size: 16px;
     line-height: 1.6;
@@ -75,8 +114,16 @@ p {
     margin-bottom: 15px;
 }
 
+/* Thank You heading */
+h2 {
+    font-size: clamp(21px, 5vw, 30px);
+    line-height: 1.4;
+    color: #782f43;
+    margin-bottom: 12px;
+}
+
 /* ==========================================
-   VIDEO DESIGN
+   BOX 3 - VIDEO
    ========================================== */
 
 video {
@@ -99,17 +146,17 @@ video {
 }
 
 /* ==========================================
-   NAVIGATION BUTTON
+   BOX 4 - NAVIGATION BUTTON
    ========================================== */
 
-button {
+#mapBtn {
     display: block;
-    width: auto;
+    width: 90%;
     min-width: 260px;
-    max-width: 92%;
+    max-width: 380px;
 
-    padding: 16px 28px;
-    margin: 25px auto 15px;
+    padding: 16px 20px;
+    margin: 25px auto 12px;
 
     background: #783548;
     color: #ffffff;
@@ -122,15 +169,48 @@ button {
     border-radius: 40px;
 
     cursor: pointer;
-
     box-shadow: 0 5px 15px rgba(100, 40, 55, 0.18);
 
     transition: transform 0.2s ease, background 0.2s ease;
 }
 
-button:hover {
+#mapBtn:hover {
     background: #63293b;
     transform: translateY(-2px);
+}
+
+/* ==========================================
+   BOX 5 - PRIVATE DEMO BUTTON
+   ========================================== */
+
+#demoArrivalBtn {
+    display: none;
+
+    width: auto;
+    min-width: 0;
+    max-width: none;
+
+    padding: 7px 19px;
+    margin: 8px auto 0;
+
+    background: rgba(120, 53, 72, 0.65);
+    color: #ffffff;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: bold;
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 22px;
+
+    box-shadow: none;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+#demoArrivalBtn:hover {
+    background: #63293b;
+    transform: none;
 }
 
 /* Remove old decorations */
@@ -141,7 +221,7 @@ body::before,
 }
 
 /* ==========================================
-   MOBILE
+   MOBILE DESIGN
    ========================================== */
 
 @media screen and (max-width: 600px) {
@@ -159,12 +239,26 @@ body::before,
     }
 
     #welcomeSection,
-#thankYouSection {
-    width: 100%;
-    padding: 5px;
-    transform: translateY(170px);
-}
-    
+    #thankYouSection {
+        width: 100%;
+        padding: 5px;
+        transform: translateY(170px);
+    }
+
+    .brand {
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .brand-mark {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
 
     h1 {
         font-size: 19px;
@@ -178,14 +272,16 @@ body::before,
         margin-bottom: 10px;
     }
 
-    /* Wedding video - mobile */
+    h2 {
+        font-size: 19px;
+    }
+
     video {
         width: 100%;
         max-width: 100%;
         aspect-ratio: 2 / 1;
         height: auto;
         object-fit: cover;
-
         border-radius: 20px;
 
         box-shadow:
@@ -195,33 +291,43 @@ body::before,
         margin: 15px auto;
     }
 
-    /* Larger navigation button */
-    button {
+    #mapBtn {
         width: 90%;
         max-width: 380px;
         min-width: 0;
-
         font-size: 15px;
         padding: 15px 20px;
-
         margin: 24px auto 12px;
         border-radius: 40px;
+    }
+
+    #demoArrivalBtn {
+        width: auto;
+        min-width: 0;
+        font-size: 12px;
+        padding: 7px 17px;
+        margin: 8px auto 0;
     }
 }
 
 /* Extra-small phones */
 @media screen and (max-width: 360px) {
 
-   #welcomeSection,
-#thankYouSection {
-    transform: translateY(145px);
-}
+    #welcomeSection,
+    #thankYouSection {
+        transform: translateY(145px);
+    }
+
     h1 {
         font-size: 17px;
     }
 
     p {
         font-size: 12px;
+    }
+
+    .brand-name {
+        font-size: 18px;
     }
 
     video {
@@ -233,7 +339,7 @@ body::before,
         border-radius: 17px;
     }
 
-    button {
+    #mapBtn {
         width: 92%;
         font-size: 14px;
         padding: 14px 16px;
